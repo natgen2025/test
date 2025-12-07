@@ -10,8 +10,8 @@
     position: relative;
     z-index: 2;
     padding: 20px;
-    color: white;
-    background-color: rgba(0, 0, 0, 0.5); // Optional for text contrast
+    color: black;
+    /*background-color: rgba(0, 0, 0, 0.5); // Optional for text contrast  */
   
     h1 {
       font-size: 2rem;
@@ -58,7 +58,7 @@
       img {
         width: 80%;  /* Reduce image size for mobile */
         max-width: 300px;
-        height: auto;
+        height: 10%;
       }
     }
   }

@@ -8,7 +8,7 @@ const withPWA = withPWAInit({
 export default withPWA({
  
     // reactStrictMode: true,
-    output: 'export',
+output:"export",
     images: {
       unoptimized: true,
     }

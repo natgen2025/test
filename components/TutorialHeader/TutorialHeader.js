@@ -68,8 +68,8 @@ const TutorialHeader = () => {
                 marginRight: '16px',
               }}
             />
-            <HeaderName href="/" prefix="IBM">
-              SPT DEMO
+            <HeaderName href="/" prefix="">
+              Путь Ангелов
             </HeaderName>
           </div>
 
@@ -84,7 +84,7 @@ const TutorialHeader = () => {
               aria-label="Notifications"
               tooltipAlignment="center"
               className="action-icons"
-              onClick={() => handleNavigation('/case')}
+              onClick={() => handleNavigation('/note')}
             >
               <Notification size={20} />
             </HeaderGlobalAction>
@@ -99,7 +99,7 @@ const TutorialHeader = () => {
             <HeaderGlobalAction
               aria-label="App Switcher"
               tooltipAlignment="end"
-              onClick={() => handleNavigation('/note')}
+              onClick={() => handleNavigation('/468')}
             >
               <Switcher size={20} />
             </HeaderGlobalAction>

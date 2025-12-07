@@ -16,6 +16,7 @@ import { TrashCan } from '@carbon/icons-react'; // Importing the delete icon
 const TimeTable = () => {
   const [timeData, setTimeData] = useState([]);
   const [filterValue, setFilterValue] = useState(''); // State for the filter input
+  const [sortOrder, setSortOrder] = useState('asc'); // State for sorting order (asc or desc)
 
   useEffect(() => {
     const data = loadTimeDataFromLocalStorage();
@@ -77,13 +78,34 @@ const TimeTable = () => {
   };
 
   const headers = [
-    { key: 'pageName', header: 'Page Name' },
-    { key: 'timeKey', header: 'Time Key' },
-    { key: 'value', header: 'Time Value' },
-    { key: 'validation', header: 'Validation Message' },
-    { key: 'message', header: 'Message' },
-    { key: 'actions', header: 'Actions' }, // New column for delete action
+    { key: 'pageName', header: 'Страница' },
+    { key: 'timeKey', header: 'Время ангела' },
+    { key: 'value', header: 'Время уведомления' },
+    { key: 'validation', header: 'Имя Ангела' },
+    { key: 'message', header: 'Ситуация' },
+    { key: 'actions', header: 'Удалить' }, // New column for delete action
   ];
+
+  // Sort the timeData based on the value (time)
+  const sortData = (data, order) => {
+    return data.sort((a, b) => {
+      const [hoursA, minutesA] = a.value.split(':').map(Number);
+      const [hoursB, minutesB] = b.value.split(':').map(Number);
+
+      if (order === 'asc') {
+        return hoursA !== hoursB ? hoursA - hoursB : minutesA - minutesB;
+      } else {
+        return hoursA !== hoursB ? hoursB - hoursA : minutesB - minutesA;
+      }
+    });
+  };
+
+  // Handle sorting when the header is clicked
+  const handleSort = () => {
+    const newSortOrder = sortOrder === 'asc' ? 'desc' : 'asc';
+    setSortOrder(newSortOrder);
+    setTimeData(sortData([...timeData], newSortOrder)); // Sort and update the timeData
+  };
 
   // Filter the data based on the filterValue
   const filteredData = timeData.filter((entry) =>
@@ -95,8 +117,8 @@ const TimeTable = () => {
       <div style={{ marginBottom: '20px' }}>
         <TextInput
           id="time-filter"
-          labelText="Filter by Time Value"
-          placeholder="Enter time value (e.g., 12:34)"
+          labelText="Фильтр по времени"
+          placeholder="Ввведите время (пример, 12:34)"
           value={filterValue}
           onChange={(e) => setFilterValue(e.target.value)}
         />
@@ -116,7 +138,12 @@ const TimeTable = () => {
                 <TableHead>
                   <TableRow>
                     {headers.map((header) => (
-                      <TableHeader key={header.key} {...getHeaderProps({ header })}>
+                      <TableHeader
+                        key={header.key}
+                        {...getHeaderProps({ header })}
+                        onClick={header.key === 'value' ? handleSort : undefined} // Attach sorting to 'value' header
+                        style={{ cursor: header.key === 'value' ? 'pointer' : 'default' }}
+                      >
                         {header.header}
                       </TableHeader>
                     ))}

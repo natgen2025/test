@@ -3,6 +3,9 @@
 
 import TimeToggle from "@/components/TimeToggle/TimeToggle";
 import { Column, Content, Grid } from "@carbon/react";
+
+import '@/app/case/case.module.css'
+
 const StoryContent = ({
   useResponsiveOffset = true
 }) => {
@@ -37,7 +40,7 @@ const StoryContent = ({
 };
 
 export default function RepoPage() {
-  return(<div>
+  return(<div className="backgroundContainer">
     <StoryContent/>
   </div>);
 }

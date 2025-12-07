@@ -19,11 +19,11 @@ const UploadData = () => {
         // });
         localStorage.setItem("timeData" , JSON.stringify(jsonData))
         setUploadSuccess(true);
-        setUploadMessage('JSON data uploaded successfully!');
+        setUploadMessage('Файл загружен!');
       } catch (error) {
-        console.error('Failed to parse JSON file:', error);
+        console.error('Файл не загружен!', error);
         setUploadSuccess(false);
-        setUploadMessage('Failed to upload JSON data.');
+        setUploadMessage('Файл не загружен!');
       }
     };
     reader.readAsText(file);
@@ -31,7 +31,7 @@ const UploadData = () => {
 
   return (
     <div style={{ padding: '20px' }}>
-      <h1>Upload JSON Data</h1>
+      <h2>Загрузить файл</h2>
       <FileUploader
         labelTitle="Upload your JSON file"
         buttonLabel="Add file"

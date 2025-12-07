@@ -7,8 +7,8 @@ import { Content, Theme } from '@carbon/react';
 export function Providers({ children }) {
   return (
     <div>
-      <Theme >
-        <TutorialHeader />
+      <Theme theme="g100">
+          <TutorialHeader />
       </Theme>
       <div style={{ marginTop: '50px' }}>{children}</div>
     </div>

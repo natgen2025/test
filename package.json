@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "NODE_ENV=production node server.js",
-    "start-cron": "node scripts/sendNotifications.js"
+ "start": "serve out -l tcp://0.0.0.0:3000",
+"start-cron": "node scripts/sendNotifications.js"
   },
   "dependencies": {
     "@carbon/react": "^1.33.0",
