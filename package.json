@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
- "start": "serve out -l tcp://0.0.0.0:3000",
+ "start": "node server.js out -l tcp://0.0.0.0:3000",
 "start-cron": "node scripts/sendNotifications.js"
   },
   "dependencies": {
